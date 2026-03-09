@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/client-webapp"
+    },
+    {
+      "path": "./apps/admin-webapp"
+    },
+    {
+      "path": "./apps/website"
+    },
+    {
+      "path": "./libs/shared-api"
+    },
+    {
+      "path": "./libs/shared-ui"
+    }
+  ]
+}

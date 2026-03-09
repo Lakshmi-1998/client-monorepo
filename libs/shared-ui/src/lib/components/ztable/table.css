@@ -1,0 +1,22 @@
+@media screen and (max-width: 40em) {
+  .responsiveTable tbody tr {
+    /* border-color: #eaddc7 !important; */
+    margin-left: unset !important;
+    padding: 10px !important;
+  }
+}
+th,
+td {
+  /* @apply border-b; */
+  border-bottom: 1px solid #eaedf0 ;
+}
+tr:nth-child(even) {
+  /* background-color: #f9fafb; light gray */
+  border-width: 0;
+}
+
+tr:nth-child(odd) {
+   /* background-color: #ffffff;white */
+    border-width: 0;
+
+}

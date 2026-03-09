@@ -1,0 +1,65 @@
+{
+  "name": "admin-webapp",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/admin-webapp",
+  "projectType": "application",
+  "targets": {
+    "type-check": {
+      "executor": "@nx/workspace:run-commands",
+      "options": {
+        "command": "yarn run tsc -b apps/admin-webapp/tsconfig.json"
+      }
+    },
+    "build": {
+      "executor": "@nx/next:build",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/admin-webapp"
+      },
+      "configurations": {
+        "development": {},
+        "production": {}
+      }
+    },
+    "serve": {
+      "executor": "@nx/next:server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "admin-webapp:build",
+        "dev": true,
+        "port": 5800
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "admin-webapp:build:development",
+          "dev": true
+        },
+        "production": {
+          "buildTarget": "admin-webapp:build:production",
+          "dev": false
+        }
+      }
+    },
+    "export": {
+      "executor": "@nx/next:export",
+      "options": {
+        "buildTarget": "admin-webapp:build:production"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "apps/admin-webapp/**/*.{ts,tsx,js,jsx}"
+        ]
+      }
+    }
+  },
+  "tags": []
+}

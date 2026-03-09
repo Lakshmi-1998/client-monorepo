@@ -1,0 +1,65 @@
+{
+  "name": "client-webapp",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/client-webapp",
+  "projectType": "application",
+  "targets": {
+    "type-check": {
+      "executor": "@nx/workspace:run-commands",
+      "options": {
+        "command": "yarn run tsc -b apps/client-webapp/tsconfig.json"
+      }
+    },
+    "build": {
+      "executor": "@nx/next:build",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/client-webapp"
+      },
+      "configurations": {
+        "development": {},
+        "production": {}
+      }
+    },
+    "serve": {
+      "executor": "@nx/next:server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "client-webapp:build",
+        "dev": true,
+        "port": 6800
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "client-webapp:build:development",
+          "dev": true
+        },
+        "production": {
+          "buildTarget": "client-webapp:build:production",
+          "dev": false
+        }
+      }
+    },
+    "export": {
+      "executor": "@nx/next:export",
+      "options": {
+        "buildTarget": "client-webapp:build:production"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "apps/client-webapp/**/*.{ts,tsx,js,jsx}"
+        ]
+      }
+    }
+  },
+  "tags": []
+}
